@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="description" content="Check an AI answer against a policy, claim by claim, with evidence.">
+  <title>Grounded or Not — Answer checker</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Grounded or Not home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>Grounded<span class="brand-light"> or Not</span></span>
+    </a>
+    <div class="header-right">
+      <span class="mode"><span class="mode-dot"></span> Deterministic checker</span>
+      <a class="api-link" href="/docs">API docs <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> ANSWER QUALITY · POLICY REVIEW</div>
+      <h1>Is the answer <span>grounded?</span></h1>
+      <p class="intro-copy">Compare an AI answer with its source. See which claims have support, where the evidence comes from, and what may be missing.</p>
+      <div class="workflow" aria-label="How it works">
+        <span><b>01</b> Add a reference</span><i></i><span><b>02</b> Check the answer</span><i></i><span><b>03</b> Review the evidence</span>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Answer checker">
+      <div class="workspace-head">
+        <div><p class="section-kicker">GROUNDING CHECK</p><h2>Give your answer a source of truth</h2></div>
+        <label class="example-label" for="example-select">TRY AN EXAMPLE
+          <select id="example-select" aria-label="Load an example">
+            <option value="mixed">Mixed support</option>
+            <option value="contradiction">Contradiction</option>
+            <option value="omission">Missing required facts</option>
+          </select>
+        </label>
+      </div>
+      <form id="check-form">
+        <div class="input-grid">
+          <label class="field" for="reference">
+            <span class="field-heading"><span>Reference document</span><span class="required">REQUIRED</span></span>
+            <span class="field-hint">Paste the policy or source text you want to check against.</span>
+            <textarea id="reference" name="reference" required maxlength="50000" placeholder="Paste a policy, help article, or reference document…"></textarea>
+            <span class="char-count" id="reference-count">0 / 50,000</span>
+          </label>
+          <label class="field" for="answer">
+            <span class="field-heading"><span>AI answer</span><span class="required">REQUIRED</span></span>
+            <span class="field-hint">Each sentence is checked as a separate claim.</span>
+            <textarea id="answer" name="answer" required maxlength="10000" placeholder="Paste the answer you want to review…"></textarea>
+            <span class="char-count" id="answer-count">0 / 10,000</span>
+          </label>
+        </div>
+        <label class="field required-field" for="required-facts">
+          <span class="field-heading"><span>Required facts <span class="optional">OPTIONAL</span></span><span class="field-hint inline-hint">One expected fact per line. We’ll flag facts that appear to be missing.</span></span>
+          <textarea id="required-facts" name="required-facts" rows="2" maxlength="3000" placeholder="Example: Refunds go to the original payment method"></textarea>
+        </label>
+        <div class="form-footer">
+          <p><span class="info-icon">i</span> No AI model or external API is used. Results are based on text matching.</p>
+          <button id="check-button" type="submit"><span class="button-label">Check answer</span><span class="button-arrow" aria-hidden="true">→</span></button>
+        </div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="results" class="results" aria-live="polite" hidden>
+      <div class="results-top">
+        <div><p class="section-kicker">CHECK COMPLETE</p><h2>Grounding report</h2></div>
+        <div id="overall-badge" class="overall-badge"></div>
+      </div>
+      <div id="summary" class="summary-grid"></div>
+      <div id="missing-panel" class="missing-panel" hidden></div>
+      <div class="claims-heading"><h3>Claim-by-claim review</h3><span id="claim-count"></span></div>
+      <div id="claim-list" class="claim-list"></div>
+      <p class="report-note"><span class="info-icon">i</span> Treat this as a first-pass review. Text overlap can miss paraphrases and misunderstand context. Check the cited evidence before relying on a verdict.</p>
+    </section>
+
+    <section class="verdict-guide">
+      <div><p class="section-kicker">READING THE REPORT</p><h2>What the verdicts mean</h2><p class="guide-copy">Each sentence is matched against individual reference sentences. Coverage shows the share of specific terms that overlap.</p></div>
+      <div class="guide-items">
+        <div><span class="verdict-pill supported">Supported</span><p>At least 75% of specific terms match one sentence.</p></div>
+        <div><span class="verdict-pill partial">Partially supported</span><p>Some terms match, but important details may not.</p></div>
+        <div><span class="verdict-pill unsupported">Unsupported</span><p>A close match was not found in the reference.</p></div>
+        <div><span class="verdict-pill contradicted">Contradicted</span><p>A close match has an explicit negation mismatch.</p></div>
+        <div><span class="verdict-pill off-topic">Off topic</span><p>No specific terms overlap with the reference.</p></div>
+      </div>
+    </section>
+
+    <footer><span>Grounded or Not</span><span>Transparent checks for more careful answers.</span><a href="/docs">Explore the API ↗</a></footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
