@@ -1,6 +1,6 @@
 <div align="center">
 
-# Grounded or Not
+# SafeAI
 
 ### A transparent, local-first checker for policy-grounded AI answers
 
